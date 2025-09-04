@@ -1,0 +1,54 @@
+@use "../sass/mixins/breakporintMixin" as screen;
+
+.container {
+  width: 90%;
+  margin: 0 auto;
+  max-width: 1500px;
+  // overflow-x: hidden;
+  // overflow: hidden;
+  height: inherit;
+
+  @include screen.ipad {
+    width: 90%;
+  }
+
+  @include screen.desktop {
+    width: 90%;
+  }
+
+  @include screen.largeDesktop {
+    width: min(80%, 1300px);
+  }
+}
+
+.innerContainer {
+  width: 90%;
+  margin: 0 auto;
+  max-width: 1500px;
+  // overflow-x: hidden;
+  overflow: hidden;
+  height: 100%;
+
+  @include screen.ipad {
+    width: 90%;
+  }
+
+  @include screen.desktop {
+    width: 70%;
+  }
+
+  @include screen.largeDesktop {
+    width: min(70%, 1100px);
+    // width: min(1100px, 1250px);
+    // width: min(1100px, 1250px);
+  }
+
+}
+
+.navContainer {
+  
+  @include screen.largeDesktop {
+    width: min(1250px,
+      1250px);
+  }
+}

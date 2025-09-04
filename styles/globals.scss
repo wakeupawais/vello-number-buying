@@ -1,0 +1,91 @@
+@import "./sass/mixins/breakporintMixin";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  // Colors
+  --primary-color: #009dc1;
+  --table-border-color: #00323d84;
+
+  // Border Radius
+  --border-radius: 5px;
+
+  // Fontsizes
+  --fs-sm: 14px;
+
+  // Screen Sizes
+  --small-mobile-screen: 320px;
+  --medium-mobile-screen: 360px;
+  --large-mobile-screen: 390px;
+  --ipad-screen: 768px;
+  --desktop-screen: 1024px;
+  --large-desktop-screen: 1280px;
+  --extra-large-desktop-screen: 1500px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: "Open Sans", sans-serif;
+  width: 100%;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+  background-color: black;
+  // overflow-x: hidden;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+button,
+input {
+  font-family: "Open Sans", sans-serif;
+}
+
+button {
+  transition: background-color 0.2s ease-in-out, color 0.3s ease-in-out;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  font-family: "Open Sans", sans-serif;
+}
+
+.purple-text-gradient {
+  background: linear-gradient(92.4deg, #ddbcff -0.87%, #9026ff 99.96%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.purple-hexagon {
+  width: 100%;
+  height: 100%;
+  stroke: 2px;
+  filter: drop-shadow(0px 0px 8px rgb(126, 66, 255));
+  // filter: drop-shadow(0px 0px 10px rgb(126, 66, 255)) drop-shadow(0px 20px 4px 4px #000000BF);
+  fill: var(--primary-color);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}

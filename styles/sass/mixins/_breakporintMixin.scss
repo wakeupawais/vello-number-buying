@@ -1,0 +1,28 @@
+$mobileSize: 375px;
+$ipadSize: 768px;
+$desktopSize: 1024px;
+$largeDesktopSize: 1280px;
+
+@mixin largeMobile {
+     @media(min-width: $mobileSize) {
+        @content;
+    }
+}
+
+@mixin ipad {
+    @media(min-width: $ipadSize) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media(min-width: $desktopSize) {
+        @content;
+    }
+}
+
+@mixin largeDesktop {
+    @media(min-width: $largeDesktopSize) {
+        @content;
+    }
+}

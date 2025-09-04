@@ -1,0 +1,1 @@
+export const LOGIN_USER_URL = "/api/login_user"
