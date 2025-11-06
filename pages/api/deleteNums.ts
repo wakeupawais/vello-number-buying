@@ -32,17 +32,32 @@ export default async function handler(
 
   switch (method) {
     case "POST":
-      let phoneNumbers = body.numbers;
+      try {
+        let phoneNumbers = body.numbers;
 
-      await phoneNumbers.forEach(async (i: any) => {
-        console.log(`SID: ${i.sid} Num: ${i.phoneNumber}`);
+        if (!phoneNumbers || !Array.isArray(phoneNumbers) || phoneNumbers.length === 0) {
+          return res.status(400).json({
+            result: "Please provide an array of numbers with SIDs",
+          });
+        }
 
-        await client.incomingPhoneNumbers(i.sid).remove();
-      });
+        // Use Promise.all instead of forEach to properly handle async operations
+        await Promise.all(
+          phoneNumbers.map(async (i: any) => {
+            console.log(`SID: ${i.sid} Num: ${i.phoneNumber}`);
+            await client.incomingPhoneNumbers(i.sid).remove();
+          })
+        );
 
-      res.status(200).json({
-        result: "Successfully Deleted numbers",
-      });
+        res.status(200).json({
+          result: `Successfully deleted ${phoneNumbers.length} number(s)`,
+        });
+      } catch (error: any) {
+        console.error("Delete error:", error);
+        res.status(500).json({
+          result: `Error deleting numbers: ${error.message}`,
+        });
+      }
 
       break;
     default:

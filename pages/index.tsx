@@ -112,11 +112,18 @@ export default function Home() {
               />
             </div>
 
-            <Link href="/numbers">
-              <h2 className="text-primary text-lg underline pt-2">
-                Active Numbers
-              </h2>
-            </Link>
+            <div className="flex flex-col gap-2 pt-2">
+              <Link href="/numbers">
+                <h2 className="text-primary text-lg underline text-center">
+                  Active Numbers
+                </h2>
+              </Link>
+              <Link href="/delete-numbers">
+                <h2 className="text-red-400 text-lg underline text-center">
+                  Delete Numbers
+                </h2>
+              </Link>
+            </div>
 
             <div className="flex flex-col justify-center items-center">
               {numbersRes.map((n, ind) => {
